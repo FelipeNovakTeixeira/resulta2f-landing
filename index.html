@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Resulta — Financeiro e CRM num só sistema, a partir das suas notas fiscais</title>
-  <meta name="description" content="Financeiro e CRM no mesmo sistema. O Resulta lê as notas fiscais da sua empresa e monta fluxo de caixa, contas a receber e a pagar, DRE, funil de vendas, cotações, cobrança e metas.">
+  <meta name="description" content="Financeiro e CRM no mesmo sistema. O Resulta lê as notas fiscais da sua empresa e monta fluxo de caixa, contas a receber e a pagar, DRE, funil de vendas, cotações, cobrança e metas. Com um assistente de IA incluso, que responde sobre os seus números.">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -246,6 +246,26 @@
       .tabs { flex-wrap: nowrap; overflow-x: auto; margin-left: -20px; margin-right: -20px; padding: 0 20px 4px; scrollbar-width: none; }
       .tab { flex: 0 0 auto; }
     }
+    /* ASSISTENTE DE IA */
+    #assistente { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .ia-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center; }
+    .ia-badge { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; color: var(--sub); margin-top: 18px; }
+    .ia-badge span { background: var(--navy); color: var(--yellow); font-weight: 800; font-size: 11px; letter-spacing: 1px; padding: 3px 8px; border-radius: 6px; }
+    .ia-chat { background: var(--bg); border: 1px solid var(--line); border-radius: 20px; padding: 22px; box-shadow: 0 24px 60px rgba(20,40,72,.12); }
+    .ia-top { display: flex; align-items: center; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+    .ia-av { width: 34px; height: 34px; border-radius: 10px; background: var(--navy); color: var(--yellow); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; }
+    .ia-top b { display: block; font-size: 14px; color: var(--navy); }
+    .ia-top small { font-size: 12px; color: var(--muted); }
+    .ia-q { margin-left: auto; max-width: 80%; width: fit-content; background: var(--navy); color: #fff; font-size: 14px; padding: 10px 14px; border-radius: 14px 14px 4px 14px; }
+    .ia-a { margin-top: 12px; max-width: 92%; background: #fff; border: 1px solid var(--line); font-size: 14px; color: var(--sub); line-height: 1.55; padding: 12px 14px; border-radius: 14px 14px 14px 4px; }
+    .ia-a b { color: var(--navy); }
+    .ia-a p + p { margin-top: 8px; }
+    .ia-fonte { display: inline-block; margin-top: 10px; font-size: 11.5px; color: var(--muted); background: var(--bg); border-radius: 6px; padding: 3px 8px; }
+    .ia-sug { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .ia-sug span { font-size: 12.5px; color: var(--navy); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; }
+    .incluso-ia { margin-top: 16px; text-align: left; background: var(--navy); color: rgba(255,255,255,.85); border-radius: 18px; padding: 20px 28px; font-size: 15px; line-height: 1.5; }
+    .incluso-ia b { color: var(--yellow); }
+    @media (max-width: 900px) { .ia-grid { grid-template-columns: 1fr; gap: 36px; } }
   </style>
 </head>
 <body>
@@ -257,6 +277,7 @@
       <a href="#como-funciona">Como funciona</a>
       <a href="#financeiro">Financeiro</a>
       <a href="#comercial">CRM e vendas</a>
+      <a href="#assistente">Assistente de IA</a>
       <a href="#planos">Planos</a>
       <a href="#duvidas">Dúvidas</a>
     </div>
@@ -271,7 +292,7 @@
 <header class="hero" id="topo">
   <div class="wrap hero-grid">
     <div>
-      <div class="pill"><span>FINANCEIRO + CRM</span> Um sistema só, do caixa à próxima venda</div>
+      <div class="pill"><span>FINANCEIRO + CRM + IA</span> Um sistema só, do caixa à próxima venda</div>
       <h1>Da nota fiscal ao <em>resultado</em>. E do resultado à próxima venda.</h1>
       <p class="sub">Financeiro e CRM no mesmo sistema. As suas notas fiscais viram caixa, DRE e contas a receber, e também funil, cotações e a lista de quem o time precisa contatar hoje para vender mais.</p>
       <div class="hero-actions">
@@ -559,6 +580,39 @@
   </div>
 </section>
 
+<!-- ASSISTENTE DE IA -->
+<section id="assistente">
+  <div class="wrap ia-grid">
+    <div>
+      <span class="tag">🤖 Assistente de IA</span>
+      <h2 class="title" style="margin-top:16px">Pergunte.<br>O Resulta responde com os seus números.</h2>
+      <div class="ia-badge"><span>INCLUSO</span> 150 perguntas por mês, no mesmo plano</div>
+      <p class="lead" style="margin-top:20px">Escreva como perguntaria ao seu financeiro: quanto sobrou no mês, quem está devendo, o que vence semana que vem. A resposta sai em segundos, com os dados da sua empresa.</p>
+      <ul class="checks" style="margin-top:28px">
+        <li>Usa <b>as mesmas contas das telas</b>: DRE, caixa, contas, vendas, funil e cotações</li>
+        <li>Cada pessoa pergunta <b>só sobre o que o perfil dela vê</b>. O vendedor não recebe custo nem DRE</li>
+        <li>Quando o dado não está no Resulta, <b>ele diz que não tem</b>, em vez de inventar</li>
+        <li><b>Só consulta:</b> não lança, não apaga e não manda mensagem por você</li>
+        <li>Conversas guardadas por 12 meses, e quem perguntou pode apagar</li>
+      </ul>
+    </div>
+    <div class="ia-chat" aria-hidden="true">
+      <div class="ia-top"><div class="ia-av">R</div><div><b>Assistente do Resulta</b><small>empresa de exemplo · dados fictícios</small></div></div>
+      <div class="ia-q">Como foi o resultado de novembro comparado a outubro?</div>
+      <div class="ia-a">
+        <p>Novembro fechou com resultado de <b>R$ 51.216,94</b>, ou <b>14,4%</b> da receita líquida. Em outubro foram R$ 37.548,36 (11,6%).</p>
+        <p>A receita bruta de novembro foi R$ 356.840,26. Atenção: 1 item vendido no mês está sem custo cadastrado (R$ 3.611,52 em vendas), então o lucro real é um pouco menor.</p>
+        <span class="ia-fonte">Consultou: DRE de outubro e novembro</span>
+      </div>
+      <div class="ia-sug">
+        <span>Quem está me devendo há mais tempo?</span>
+        <span>Vai faltar dinheiro nas próximas semanas?</span>
+        <span>Qual produto teve a menor margem?</span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ROTINA / TELEGRAM -->
 <section id="rotina">
   <div class="wrap tg">
@@ -630,8 +684,8 @@
 <section id="planos" style="background:#fff; border-top:1px solid var(--line)">
   <div class="wrap center">
     <span class="eyebrow">Planos</span>
-    <h2 class="title">Um plano só.<br>Financeiro e CRM completos.</h2>
-    <p class="lead">Tudo o que o Resulta faz, para o time inteiro, com usuários ilimitados. Teste 7 dias grátis, sem cartão de crédito.</p>
+    <h2 class="title">Um plano só.<br>Financeiro, CRM e IA completos.</h2>
+    <p class="lead">Tudo o que o Resulta faz, para o time inteiro, com usuários ilimitados e o Assistente de IA incluso. Teste 7 dias grátis, sem cartão de crédito.</p>
     <div class="plans plans-2">
       <div class="plan">
         <h3>Mensal</h3>
@@ -677,6 +731,7 @@
         </ul>
       </div>
     </div>
+    <div class="incluso-ia">🤖 <b>Assistente de IA incluso:</b> 150 perguntas por mês para a empresa toda (30 no teste grátis). Precisou de mais num mês? Pacote extra de 100 perguntas por R$ 60.</div>
 
     <div class="impl" id="implantacao">
       <div class="impl-head">
@@ -716,6 +771,8 @@
       <details><summary>O vendedor vai ver o custo e a margem da empresa?</summary><p>Só se você quiser. Cada usuário tem um perfil, e o perfil Comercial não vê Produtos e custos. Na cotação, custo e margem nunca saem no PDF enviado ao cliente.</p></details>
       <details><summary>O que acontece quando o teste de 7 dias acaba?</summary><p>O acesso fica suspenso até a contratação, e a tela de login avisa o motivo. Os dados da empresa continuam guardados.</p></details>
       <details><summary>O CRM é cobrado à parte? E cada vendedor paga?</summary><p>Não. Financeiro e CRM fazem parte do mesmo plano, e os usuários são ilimitados. Você coloca o time inteiro sem pagar por cabeça.</p></details>
+      <details><summary>O Assistente de IA é cobrado à parte?</summary><p>Não. Ele vem no plano, com 150 perguntas por mês para a empresa toda; no teste grátis são 30. Se o mês apertar, o administrador contrata um pacote extra de 100 perguntas por R$ 60. Cada pessoa faz até 40 perguntas por dia.</p></details>
+      <details><summary>A IA pode errar? E para onde vão os dados?</summary><p>O assistente responde consultando os dados do Resulta, com as mesmas contas das telas, e diz quando um dado não está no sistema. Mesmo assim é uma IA: antes de uma decisão importante, confira o número na tela. A pergunta e os dados consultados vão para o Claude, da Anthropic, que não usa esses dados para treinar os modelos dela. As conversas ficam guardadas por 12 meses e podem ser apagadas.</p></details>
       <details><summary>Quanto tempo leva a implantação?</summary><p>4 semanas, com a gente junto: dados, financeiro, CRM e treino do time. O prazo conta a partir do envio dos XMLs e da planilha de custos. No plano anual, a implantação tem 20% de desconto.</p></details>
     </div>
   </div>
