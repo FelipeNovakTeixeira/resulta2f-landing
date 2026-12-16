@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Resulta — Financeiro e CRM num só sistema, a partir das suas notas fiscais</title>
-  <meta name="description" content="Financeiro e CRM no mesmo sistema. O Resulta lê as notas fiscais da sua empresa e monta fluxo de caixa, contas a receber e a pagar, DRE, funil de vendas, cotações, cobrança e metas. Com um assistente de IA incluso, que responde sobre os seus números.">
+  <meta name="description" content="Financeiro e CRM no mesmo sistema. O Resulta lê as notas fiscais da sua empresa e monta fluxo de caixa, contas a receber e a pagar, DRE, funil de vendas, cotações, cobrança e metas. Com um assistente de IA incluso, que responde sobre os seus números, busca na internet e prepara tarefas para você confirmar.">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -263,6 +263,15 @@
     .ia-fonte { display: inline-block; margin-top: 10px; font-size: 11.5px; color: var(--muted); background: var(--bg); border-radius: 6px; padding: 3px 8px; }
     .ia-sug { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
     .ia-sug span { font-size: 12.5px; color: var(--navy); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; }
+    .ia-card { margin-top: 12px; max-width: 92%; background: #FFFBEB; border: 1px solid var(--yellow); border-radius: 14px; padding: 12px 14px; font-size: 13px; color: var(--sub); }
+    .ia-card b { display: block; color: var(--navy); font-size: 13.5px; margin-bottom: 6px; }
+    .ia-card dl { display: grid; grid-template-columns: 84px 1fr; gap: 3px 8px; margin: 0; }
+    .ia-card dt { color: var(--muted); }
+    .ia-card dd { margin: 0; color: var(--navy); }
+    .ia-card-bt { display: flex; gap: 8px; margin-top: 10px; }
+    .ia-card-bt span { font-size: 12.5px; font-weight: 700; border-radius: 8px; padding: 6px 12px; }
+    .ia-card-bt span:first-child { background: var(--navy); color: #fff; }
+    .ia-card-bt span:last-child { background: #fff; color: var(--navy); border: 1px solid var(--line); font-weight: 500; }
     .incluso-ia { margin-top: 16px; text-align: left; background: var(--navy); color: rgba(255,255,255,.85); border-radius: 18px; padding: 20px 28px; font-size: 15px; line-height: 1.5; }
     .incluso-ia b { color: var(--yellow); }
     @media (max-width: 900px) { .ia-grid { grid-template-columns: 1fr; gap: 36px; } }
@@ -585,14 +594,15 @@
   <div class="wrap ia-grid">
     <div>
       <span class="tag">🤖 Assistente de IA</span>
-      <h2 class="title" style="margin-top:16px">Pergunte.<br>O Resulta responde com os seus números.</h2>
+      <h2 class="title" style="margin-top:16px">Pergunte ou peça.<br>O Resulta responde e prepara o trabalho.</h2>
       <div class="ia-badge"><span>INCLUSO</span> 150 perguntas por mês, no mesmo plano</div>
-      <p class="lead" style="margin-top:20px">Escreva como perguntaria ao seu financeiro: quanto sobrou no mês, quem está devendo, o que vence semana que vem. A resposta sai em segundos, com os dados da sua empresa.</p>
+      <p class="lead" style="margin-top:20px">Escreva como falaria com o seu financeiro: quanto sobrou no mês, quem está devendo, lança o aluguel, dá baixa no boleto que entrou. A resposta sai em segundos, com os dados da sua empresa.</p>
       <ul class="checks" style="margin-top:28px">
         <li>Usa <b>as mesmas contas das telas</b>: DRE, caixa, contas, vendas, funil e cotações</li>
         <li>Cada pessoa pergunta <b>só sobre o que o perfil dela vê</b>. O vendedor não recebe custo nem DRE</li>
         <li>Quando o dado não está no Resulta, <b>ele diz que não tem</b>, em vez de inventar</li>
-        <li><b>Só consulta:</b> não lança, não apaga e não manda mensagem por você</li>
+        <li><b>Faz tarefas com a sua confirmação:</b> lança conta, dá baixa, move card, registra contato e monta cotação. Nada é gravado antes do seu clique</li>
+        <li><b>Busca na internet</b> o que não está no Resulta, como preços e notícias, com o link de cada fonte e sem mandar dados da sua empresa</li>
         <li>Conversas guardadas por 12 meses, e quem perguntou pode apagar</li>
       </ul>
     </div>
@@ -604,10 +614,16 @@
         <p>A receita bruta de novembro foi R$ 356.840,26. Atenção: 1 item vendido no mês está sem custo cadastrado (R$ 3.611,52 em vendas), então o lucro real é um pouco menor.</p>
         <span class="ia-fonte">Consultou: DRE de outubro e novembro</span>
       </div>
+      <div class="ia-q" style="margin-top:14px">Lança o aluguel do galpão, R$ 8.500, para 05/01.</div>
+      <div class="ia-card">
+        <b>Lançar conta a pagar</b>
+        <dl><dt>Descrição</dt><dd>Aluguel do galpão</dd><dt>Categoria</dt><dd>Aluguel</dd><dt>Valor</dt><dd>R$ 8.500,00</dd><dt>Vencimento</dt><dd>05/01/2027</dd></dl>
+        <div class="ia-card-bt"><span>Confirmar</span><span>Cancelar</span></div>
+      </div>
       <div class="ia-sug">
         <span>Quem está me devendo há mais tempo?</span>
         <span>Vai faltar dinheiro nas próximas semanas?</span>
-        <span>Qual produto teve a menor margem?</span>
+        <span>Como está o preço do alumínio?</span>
       </div>
     </div>
   </div>
@@ -731,7 +747,7 @@
         </ul>
       </div>
     </div>
-    <div class="incluso-ia">🤖 <b>Assistente de IA incluso:</b> 150 perguntas por mês para a empresa toda (30 no teste grátis). Precisou de mais num mês? Pacote extra de 100 perguntas por R$ 60.</div>
+    <div class="incluso-ia">🤖 <b>Assistente de IA incluso:</b> 150 perguntas por mês para a empresa toda (30 no teste grátis), até 30 delas com busca na internet. Precisou de mais num mês? Pacote extra de 100 perguntas por R$ 60.</div>
 
     <div class="impl" id="implantacao">
       <div class="impl-head">
@@ -771,8 +787,9 @@
       <details><summary>O vendedor vai ver o custo e a margem da empresa?</summary><p>Só se você quiser. Cada usuário tem um perfil, e o perfil Comercial não vê Produtos e custos. Na cotação, custo e margem nunca saem no PDF enviado ao cliente.</p></details>
       <details><summary>O que acontece quando o teste de 7 dias acaba?</summary><p>O acesso fica suspenso até a contratação, e a tela de login avisa o motivo. Os dados da empresa continuam guardados.</p></details>
       <details><summary>O CRM é cobrado à parte? E cada vendedor paga?</summary><p>Não. Financeiro e CRM fazem parte do mesmo plano, e os usuários são ilimitados. Você coloca o time inteiro sem pagar por cabeça.</p></details>
-      <details><summary>O Assistente de IA é cobrado à parte?</summary><p>Não. Ele vem no plano, com 150 perguntas por mês para a empresa toda; no teste grátis são 30. Se o mês apertar, o administrador contrata um pacote extra de 100 perguntas por R$ 60. Cada pessoa faz até 40 perguntas por dia.</p></details>
-      <details><summary>A IA pode errar? E para onde vão os dados?</summary><p>O assistente responde consultando os dados do Resulta, com as mesmas contas das telas, e diz quando um dado não está no sistema. Mesmo assim é uma IA: antes de uma decisão importante, confira o número na tela. A pergunta e os dados consultados vão para o Claude, da Anthropic, que não usa esses dados para treinar os modelos dela. As conversas ficam guardadas por 12 meses e podem ser apagadas.</p></details>
+      <details><summary>O Assistente de IA é cobrado à parte?</summary><p>Não. Ele vem no plano, com 150 perguntas por mês para a empresa toda; no teste grátis são 30. Até 30 dessas perguntas por mês podem buscar na internet (5 no teste). Se o mês apertar, o administrador contrata um pacote extra de 100 perguntas por R$ 60. Cada pessoa faz até 40 perguntas por dia.</p></details>
+      <details><summary>A IA pode errar? E para onde vão os dados?</summary><p>O assistente responde consultando os dados do Resulta, com as mesmas contas das telas, e diz quando um dado não está no sistema. Mesmo assim é uma IA: antes de uma decisão importante, confira o número na tela. A pergunta e os dados consultados vão para o Claude, da Anthropic, que não usa esses dados para treinar os modelos dela. Na busca na internet, o assistente procura só o assunto geral e não envia nomes de clientes, valores ou outros dados da empresa. As conversas ficam guardadas por 12 meses e podem ser apagadas.</p></details>
+      <details><summary>O assistente pode mexer nos meus dados?</summary><p>Só com a sua confirmação. Ele prepara a tarefa (lançar uma conta a pagar, dar baixa numa parcela ou conta, mover um card do funil, registrar um contato ou montar uma cotação) e mostra um cartão com o que vai ser gravado. Só vale depois do clique em Confirmar, com as mesmas permissões do seu usuário, e fica no registro de atividades. Ele não apaga nada e não manda mensagem por você.</p></details>
       <details><summary>Quanto tempo leva a implantação?</summary><p>4 semanas, com a gente junto: dados, financeiro, CRM e treino do time. O prazo conta a partir do envio dos XMLs e da planilha de custos. No plano anual, a implantação tem 20% de desconto.</p></details>
     </div>
   </div>
